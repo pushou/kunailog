@@ -42,7 +42,7 @@ fonction de decision sur des elements de schema synthetiques.
 
 Sortie : 0 si tout concorde ; 1 sinon, avec la liste des divergences.
 
-Usage : python3 rust-version/tests/test_lecture_parquet.py
+Usage : python3 tests/test_lecture_parquet.py
 """
 
 from __future__ import annotations

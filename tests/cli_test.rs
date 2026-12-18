@@ -16,16 +16,16 @@
 //! le fixture est copié dans un répertoire temporaire pour que le `scanresult*/`
 //! déposé à côté de la source ne pollue pas le dépôt.
 //!
-//! Lancement : `cargo test --release --test cli_test` depuis `rust-version/`.
+//! Lancement : `cargo test --release --test cli_test` depuis `./`.
 use std::process::{Command, Output};
 use std::fs;
 use std::path::{Path, PathBuf};
 
-/// Racine du dépôt parent (le crate est dans `rust-version/`).
+/// Racine du dépôt parent (le crate est dans `./`).
 fn repo_root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
         .parent()
-        .expect("rust-version est fils du dépôt")
+        .expect("le crate est à la racine du dépôt")
         .to_path_buf()
 }
 
@@ -685,14 +685,14 @@ fn scan_events_eq_and_collapsed_forms() {
 // Famille ioc : détection d'IOC (hash / IP / domaine) via -I <feed>
 // =====================================================================
 
-/// Fixture IOC : `<racine>/rust-version/tests/fixtures/ab12cd3_sample/events.log.parquet`.
+/// Fixture IOC : `<racine>/tests/fixtures/ab12cd3_sample/events.log.parquet`.
 /// Skip si absente. Cette fixture contient une IP publique réelle
 /// (`90.113.119.212`, présente dans les événements send_data) et des
 /// domaines (`gitlab.com`, `registry.local`) : elle sert de support
 /// déterministe pour la détection IOC.
 fn ioc_fixture() -> PathBuf {
     let p = repo_root()
-        .join("rust-version/tests/fixtures/ab12cd3_sample/events.log.parquet");
+        .join("tests/fixtures/ab12cd3_sample/events.log.parquet");
     if !p.exists() {
         eprintln!("skip: fixture IOC {} absente", p.display());
         std::process::exit(0);
@@ -770,7 +770,7 @@ fn ioc_family_unknown_value_zeroes() {
 /// Dernier `detections_ioc.parquet` écrit par un scan (le scan dépose le
 /// `scanresult<TS>` dans le grand-parent de la source, ici `tests/fixtures/`).
 fn latest_ioc_parquet() -> PathBuf {
-    let dir = repo_root().join("rust-version/tests/fixtures");
+    let dir = repo_root().join("tests/fixtures");
     let mut best: Option<(String, PathBuf)> = None;
     if let Ok(entries) = fs::read_dir(&dir) {
         for e in entries.flatten() {

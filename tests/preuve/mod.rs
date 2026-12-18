@@ -24,7 +24,7 @@
 //! AUCUN repli silencieux : une entree absente ou dont les octets ne collent pas
 //! au contrat fait ECHOUER le test, avec le grief ecrit en francais.
 //!
-//! LA CHAINE `"rust-version/tests/preuve_manifest.tsv"` est ecrite en dur dans
+//! LA CHAINE `"tests/preuve_manifest.tsv"` est ecrite en dur dans
 //! la constante `MANIFESTE_CHEMIN` : c'est le fait litteral que le generateur et
 //! le verificateur mesurent pour accorder (ou retirer) les roles `cli`,
 //! `report`, `truth` aux lignes `source`. Le role n'est accorde a un test que si
@@ -32,7 +32,7 @@
 //! (cette constante) ET l'inclusion du module (`mod preuve;` dans le binaire de
 //! test). Sans l'un ou l'autre, le role est RETIRE, pas affirme.
 //!
-//! LAYOUT CANONIQUE : `rust-version/tests/preuve/mod.rs`. C'est ce chemin que
+//! LAYOUT CANONIQUE : `tests/preuve/mod.rs`. C'est ce chemin que
 //! le contrat nomme dans son commentaire `# consomme :` et que le verificateur
 //! exige versionne par git : un chargeur non versionne rend le contrat
 //! inverifiable sur un clone propre.
@@ -55,12 +55,12 @@ use sha2::{Digest, Sha256};
 /// Chemin du contrat, relatif a la racine du depot. LITTERAL : c'est la mention
 /// que l'analyse du code source des tests recherche pour decider si un test
 /// charge reellement une entree du manifeste.
-pub const MANIFESTE_CHEMIN: &str = "rust-version/tests/preuve_manifest.tsv";
+pub const MANIFESTE_CHEMIN: &str = "tests/preuve_manifest.tsv";
 
 /// Chemin de CE module, relatif au depot. LITTERAL, lui aussi : le contrat le
 /// nomme dans son en-tete `# consomme :`, et le verificateur exige qu'il soit
 /// versionne. Un test qui inclut le module herite de sa citation du contrat.
-pub const MODULE_CHEMIN: &str = "rust-version/tests/preuve/mod.rs";
+pub const MODULE_CHEMIN: &str = "tests/preuve/mod.rs";
 
 /// En-tete attendu du contrat, dans cet ordre. Le chargeur resout une colonne
 /// par son NOM : un en-tete renomme rendrait le contrat chargeable mais mal
@@ -69,11 +69,11 @@ pub const ENTETES: [&str; 10] = [
     "type", "cle", "fichier", "format", "octets", "sha256", "contenu", "suivi", "roles", "source",
 ];
 
-/// Racine du depot parent (le crate est dans `rust-version/`).
+/// Racine du depot parent (le crate est dans `./`).
 pub fn racine_depot() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
         .parent()
-        .expect("rust-version est fils du depot")
+        .expect("le crate est à la racine du depot")
         .to_path_buf()
 }
 
@@ -139,7 +139,7 @@ fn lire_contrat(
             "CONTRAT DE PREUVE INACCESSIBLE : {MANIFESTE_CHEMIN} (cherche en {}) : {e}\n\
              Un test qui ne peut pas lire le manifeste des preuves ne peut pas \
              resoudre son objet de preuve : regenere le contrat avec \
-             `python3 rust-version/tests/gen_manifeste_preuves.py`.",
+             `python3 tests/gen_manifeste_preuves.py`.",
             chemin.display()
         )
     });
@@ -268,7 +268,7 @@ pub fn source(cle: &str) -> Source {
     })
 }
 
-/// Resout la ligne `fixture` d'une cle (cle relative a `rust-version/tests/`).
+/// Resout la ligne `fixture` d'une cle (cle relative a `tests/`).
 pub fn fixture(cle: &str) -> Fixture {
     let (_, fixtures, _) = lire_contrat();
     fixtures.get(cle).cloned().unwrap_or_else(|| {

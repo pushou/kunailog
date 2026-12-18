@@ -11,7 +11,7 @@
 //! temporaire du fixture (pour ne pas polluer le dépôt en `scanresult*/`), et
 //! `render_report` directement pour l'analyse de contenu.
 //!
-//! Lancement : `cargo test --release --test report_test` depuis `rust-version/`.
+//! Lancement : `cargo test --release --test report_test` depuis `./`.
 use std::collections::HashMap;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -22,11 +22,11 @@ use nukunai_rust::load::load_base;
 use nukunai_rust::report;
 use serde_json::Value;
 
-/// Racine du dépôt parent (le crate est dans `rust-version/`).
+/// Racine du dépôt parent (le crate est dans `./`).
 fn repo_root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
         .parent()
-        .expect("rust-version est fils du dépôt")
+        .expect("le crate est à la racine du dépôt")
         .to_path_buf()
 }
 

@@ -20,5 +20,5 @@ if [ -f "./target/release/nukunai_rust" ]; then
     ./target/release/nukunai_rust "$@"
 else
     echo "Version Rust non compilée, utilisation de Nushell..."
-    nu scripts/kunai_detect_compromise.nu "$@"
+    nu kunai_detect_compromise.nu "$@"
 fi

@@ -12,4 +12,4 @@ if [ $# -lt 3 ]; then
     exit 1
 fi
 
-nu scripts/kunai_filter_events.nu "$@"
+nu kunai_filter_events.nu "$@"

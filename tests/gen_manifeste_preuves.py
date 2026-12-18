@@ -77,7 +77,7 @@ et `scan_ts` sont ABSENTS du digest de capture : la taille brute depend de la
 longueur du chemin absolu au moment du scan, donc n'est pas reproductible depuis
 un clone propre, et l'horodatage n'est pas un fait sur lequel on peut statuer.
 
-Usage : python3 rust-version/tests/gen_manifeste_preuves.py
+Usage : python3 tests/gen_manifeste_preuves.py
 """
 
 from __future__ import annotations
@@ -91,7 +91,7 @@ import subprocess
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent.parent
-TESTS = BASE / "rust-version" / "tests"
+TESTS = BASE / "." / "tests"
 OUT = TESTS / "preuve_manifest.tsv"
 
 REFS = TESTS / "py_all_refs.json"
@@ -198,7 +198,7 @@ ORDRE_ROLES_SOURCE = ["convergence", "lignes", "bruit", "capture",
                       "cli", "report", "truth"]
 
 EXTENSIONS = ("json", "tsv", "md", "parquet", "gz", "sh", "jsonl", "log")
-# `$REPO/rust-version/tests/readme_gt_sources.tsv` est une citation authentique
+# `$REPO/tests/readme_gt_sources.tsv` est une citation authentique
 # de gen_readme_gt.sh : le motif doit accepter `$` et `{}` dans le chemin, sinon
 # le generateur sous-compte un role que le verificateur, lui, voit.
 MOTIF_FICHIER = re.compile(
@@ -345,7 +345,7 @@ def projection_de_capture() -> dict[str, dict]:
     if not DIGEST_CAPTURE.is_file():
         raise ValueError(
             f"{DIGEST_CAPTURE.relative_to(BASE)} absent : lancer `python3 "
-            "rust-version/tests/gen_capture_digest.py` avant le manifeste ; les "
+            "tests/gen_capture_digest.py` avant le manifeste ; les "
             "faits logiques de capture n'ont pas d'autre source")
     return {c["identifiant"]: c for c in lire_json(DIGEST_CAPTURE).get("captures", [])}
 
@@ -495,7 +495,7 @@ def captures_declarees(sources_par_identifiant: dict[str, str], role_capture: st
             griefs.append(
                 f"{dossier.name} : aucune projection de faits pour cette capture "
                 f"dans {DIGEST_CAPTURE.relative_to(BASE)} ; lancer "
-                "`python3 rust-version/tests/gen_capture_digest.py`")
+                "`python3 tests/gen_capture_digest.py`")
             continue
         valides.add(identifiant)
         if faits.get("dossier") != dossier.name:
@@ -834,12 +834,12 @@ def principale() -> int:
                       for ligne in src + fix + attente_lignes)
     entete = [
         "# manifeste des preuves — GENERE, ne pas editer a la main",
-        "# regene   : python3 rust-version/tests/gen_manifeste_preuves.py",
-        "# verifie  : python3 rust-version/tests/check_manifeste_preuves.py "
+        "# regene   : python3 tests/gen_manifeste_preuves.py",
+        "# verifie  : python3 tests/check_manifeste_preuves.py "
         "(chemin INDEPENDANT, peut contredire)",
-        "# demoli   : python3 rust-version/tests/test_manifeste_contredit.py "
+        "# demoli   : python3 tests/test_manifeste_contredit.py "
         "(injections : le verificateur doit rougir)",
-        "# consomme : rust-version/tests/preuve.rs ; un test obligatoire qui ne "
+        "# consomme : tests/preuve.rs ; un test obligatoire qui ne "
         "trouve pas une de ses lignes ECHOUE en francais au lieu de passer",
         f"# genere le {dt.datetime.now().isoformat(timespec='seconds')}",
         f"# sources  : {len(src)}/{len(refs)} avec miroir ; {len(manquantes)} manquante(s)",

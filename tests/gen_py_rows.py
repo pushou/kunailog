@@ -7,7 +7,7 @@ test de convergence), on rejoue la chaine authentique :
     base = engine.build_base(chemin)
     df   = engine.detect_family(base, fam)   # pour chaque engine.report_families()
 
-Puis on ecrit, dans `rust-version/tests/py_rows/` (fixture GENeree, jamais
+Puis on ecrit, dans `tests/py_rows/` (fixture GENeree, jamais
 versionnee, comme logs/) :
 
   - `<cle>/<fam>.parquet` pour chaque (source, famille) NON VIDE : le DataFrame
@@ -20,7 +20,7 @@ versionnee, comme logs/) :
 
 Idempotent : le repertoire de sortie est purge avant regeneration.
 
-Usage :  python3 tests/gen_py_rows.py        (depuis rust-version/, ou pas)
+Usage :  python3 tests/gen_py_rows.py        (depuis ./, ou pas)
 """
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ import shutil
 import sys
 from pathlib import Path
 
-# Racine du depot (le script vit dans rust-version/tests/).
+# Racine du depot (le script vit dans tests/).
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 TESTS = HERE

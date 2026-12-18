@@ -4,7 +4,7 @@
 //! les fichiers de capture avec polars ne prouverait que polars sait lire un
 //! Parquet. Ce module relit les fichiers de capture avec sa propre lecture des
 //! pages, et reproduit BIT POUR BIT la somme de controle canonique que produit
-//! le reference Python `rust-version/tests/gen_capture_digest.py`.
+//! le reference Python `tests/gen_capture_digest.py`.
 //!
 //! Ce qui a ete demonte a la main, et qui est encode ici explicitement.
 //!
@@ -3652,9 +3652,9 @@ mod preuve_corps {
             }
             let (cle, racine, sha) = (champs[1].to_string(), champs[2].to_string(), champs[5].to_string());
             // Le manifeste est ecrit depuis la racine du depot, pas depuis
-            // rust-version/ : `rust-version/tests/...` est relatif au depot.
+            // ./ : `tests/...` est relatif au depot.
             let racine_depot = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap().to_path_buf();
-            let absolut = if racine.starts_with("rust-version/") {
+            let absolut = if racine.starts_with("./") {
                 racine_depot.join(&racine)
             } else {
                 Path::new(env!("CARGO_MANIFEST_DIR")).join(&racine)

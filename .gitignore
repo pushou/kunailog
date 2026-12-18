@@ -58,10 +58,25 @@ Thumbs.db
 BRIEFING_QWEN_FLASH.md
 
 # Données sensibles et volumineuses (ne jamais committer)
-nukunai/logs/
-nukunai/scratch*/
-nukunai/.scratch/
-nukunai/misp.iocs
-nukunai/events.log
-nukunai/kunai_rules/vendored/kunai-rules/_kunai-amd64
-nukunai/kunai_rules/vendored/community-rules/tests/baselines/
+logs/
+scratch*/
+.scratch/
+misp.iocs
+events.log
+kunai_rules/vendored/kunai-rules/_kunai-amd64
+kunai_rules/vendored/community-rules/tests/baselines/
+
+# Corpus de preuve obligatoire (exceptions aux règles *.parquet, *.gz, *.log)
+!tests/py_rows/
+!tests/py_rows/**/
+!tests/py_rows/*.json
+!tests/py_rows/**/*.parquet
+!tests/readme_gt_sources/
+!tests/readme_gt_sources/*/
+!tests/readme_gt_sources/**/*.gz
+!tests/sources_preuves/
+!tests/sources_preuves/*/
+!tests/sources_preuves/**/*
+!tests/readme_gt_sources/scanresult*/
+!tests/readme_gt_sources/scanresult*/*.parquet
+!tests/preuve_manifest.tsv

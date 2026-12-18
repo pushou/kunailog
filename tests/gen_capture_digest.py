@@ -67,7 +67,7 @@ cette cle, la capture n'a aucune provenance et ce generateur echoue.
 
 Usage
 -----
-    python3 rust-version/tests/gen_capture_digest.py [--ecrire <chemin>]
+    python3 tests/gen_capture_digest.py [--ecrire <chemin>]
 """
 
 from __future__ import annotations

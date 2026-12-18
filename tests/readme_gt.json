@@ -13798,7 +13798,7 @@
    "taille": "24469293",
    "depot": "logs/ngsoti/22e4a57ac560ebe1eff8957906589f4dd5934ee555ebcc0f7ba613b07fad2c13/kunai.jsonl",
    "git_blob": "-",
-   "miroir_gz": "rust-version/tests/readme_gt_sources/22e4a57ac560ebe1eff8957906589f4dd5934ee555ebcc0f7ba613b07fad2c13/kunai.jsonl.gz",
+   "miroir_gz": "tests/readme_gt_sources/22e4a57ac560ebe1eff8957906589f4dd5934ee555ebcc0f7ba613b07fad2c13/kunai.jsonl.gz",
    "miroir_sha256": "0af694818e872a0b5eb0bc7a46479aff23007365582cba3d3af605cefb6b49e5",
    "miroir_blob": "41c3d533aa32ea79591be34aa2049eb70cfd0609",
    "verifie_sur_disque": true
@@ -14605,19 +14605,19 @@
    "kunai_to_parquet.nu": "61ffb51fe986d8211564f1951475888f039240faff1f9ef1d1ef9e3012d7aaa4"
   },
   "harnais": {
-   "chemin": "rust-version/tests/gen_readme_gt.sh",
+   "chemin": "tests/gen_readme_gt.sh",
    "sha256": "94245041245e98e42f2852b1e806bfd43e8fcffe98f5a0cbf8056e87cd42dccc"
   },
   "manifesteur": {
-   "chemin": "rust-version/tests/gen_readme_gt_manifest.py",
+   "chemin": "tests/gen_readme_gt_manifest.py",
    "sha256": "5f9c261fddbb0756f1244c61a817681b4ef533f42fd70d028d9f8a2e283c5d7c"
   },
   "registre_sources": {
-   "chemin": "rust-version/tests/readme_gt_sources.tsv",
+   "chemin": "tests/readme_gt_sources.tsv",
    "sha256": "12633981680e30180d79e62cdaae4f8774c3edf6d40d3d891229ec9df036fa83"
   },
   "regles_conversion": {
-   "chemin": "rust-version/tests/regles_conversion.tsv",
+   "chemin": "tests/regles_conversion.tsv",
    "sha256": "e9b935e22ece8efa9d9bac2b1dfa4c72d3829d9381a6537a9d6f3b41da16a2db"
   },
   "note": "la sortie du plugin polars depend de SA version: sans ces octets, un chiffre de la GT est ininterpretable"
@@ -15417,19 +15417,19 @@
     "kunai_to_parquet.nu": "61ffb51fe986d8211564f1951475888f039240faff1f9ef1d1ef9e3012d7aaa4"
    },
    "harnais": {
-    "chemin": "rust-version/tests/gen_readme_gt.sh",
+    "chemin": "tests/gen_readme_gt.sh",
     "sha256": "2ea76a79bc9e32659ebf089c9aeb6f037fc17f69dd7f442f85d6bd0e7071325e"
    },
    "manifesteur": {
-    "chemin": "rust-version/tests/gen_readme_gt_manifest.py",
+    "chemin": "tests/gen_readme_gt_manifest.py",
     "sha256": "5f9c261fddbb0756f1244c61a817681b4ef533f42fd70d028d9f8a2e283c5d7c"
    },
    "registre_sources": {
-    "chemin": "rust-version/tests/readme_gt_sources.tsv",
+    "chemin": "tests/readme_gt_sources.tsv",
     "sha256": "12633981680e30180d79e62cdaae4f8774c3edf6d40d3d891229ec9df036fa83"
    },
    "regles_conversion": {
-    "chemin": "rust-version/tests/regles_conversion.tsv",
+    "chemin": "tests/regles_conversion.tsv",
     "sha256": "e9b935e22ece8efa9d9bac2b1dfa4c72d3829d9381a6537a9d6f3b41da16a2db"
    },
    "note": "la sortie du plugin polars depend de SA version: sans ces octets, un chiffre de la GT est ininterpretable"
@@ -15449,7 +15449,7 @@
   "erreurs": "un code de sortie non zero est une ERREUR consignee, jamais une sortie vide",
   "conversion": "un cas de type conversion a une stdout/stderr de cas VIDE par construction : sa valeur est le FICHIER produit. Le contrat (attendu declare AVANT execution) est verifie contre les produits mesures, et le port Rust compare nom + schema + hauteur + code de sortie + texte des messages annexes; les octets du parquet sont un temoin, pas le contrat",
   "regles_conversion": {
-   "fichier": "rust-version/tests/regles_conversion.tsv",
+   "fichier": "tests/regles_conversion.tsv",
    "sha256": "e9b935e22ece8efa9d9bac2b1dfa4c72d3829d9381a6537a9d6f3b41da16a2db",
    "affirmees": [
     "filter:gz",

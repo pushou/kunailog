@@ -8,7 +8,7 @@ Outil distinct des deux autres, et pour une raison precise :
   * `cmp_readme_gt.py` compare DEUX editions entre elles. C'est un garde-fou a
     la CHAINE.
   * cet auditeur relit le FICHIER PROMOUVABLE, seul, contre le CONTRAT
-    D'ACCEPTATION. Une fois `rust-version/tests/readme_gt.json` versionne, plus
+    D'ACCEPTATION. Une fois `tests/readme_gt.json` versionne, plus
     personne ne le regenere : un test Rust le relit. Sans auditeur, un fichier
     promoted dont un champ obligatoire a disparu (editeur, rebase, troncature)
     serait accepte silencieusement.
@@ -65,7 +65,7 @@ CHEMINS_INACCEPTABLES = ["/home/", "/root/dev", "Nextcloud", ".jcode"]
 # de chaque cas la regle qu'il exerce. Une regle affirmee et jamais exercee est
 # une affirmation sur le code porte qui n'a jamais ete verifiee ; un cas qui
 # exerce une regle absente du fichier est une mesure sans lecture du code porte.
-REGLES_CHEMIN = "rust-version/tests/regles_conversion.tsv"
+REGLES_CHEMIN = "tests/regles_conversion.tsv"
 ROLE_SCRIPT = {"to_parquet": "toparquet", "to_flatten_parquet": "flatten",
                "filter_events": "filter"}
 

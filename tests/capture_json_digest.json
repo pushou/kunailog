@@ -146,7 +146,7 @@
     ]
    },
    "identifiant": "22e4a57ac560ebe1eff8957906589f4dd5934ee555ebcc0f7ba613b07fad2c13",
-   "miroir_source": "rust-version/tests/readme_gt_sources/22e4a57ac560ebe1eff8957906589f4dd5934ee555ebcc0f7ba613b07fad2c13/kunai.jsonl.gz",
+   "miroir_source": "tests/readme_gt_sources/22e4a57ac560ebe1eff8957906589f4dd5934ee555ebcc0f7ba613b07fad2c13/kunai.jsonl.gz",
    "nom_rapport": "22e4a57_execve14_connect10_send_data807_dns_query4_mmap_exec3",
    "octets_json_bruts": 296983,
    "octets_json_normalise": 296809,

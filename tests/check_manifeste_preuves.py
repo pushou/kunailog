@@ -41,8 +41,8 @@ miroir suivis ; il dit seulement que les deux artifacts du depot sont cohérents
 entre eux. Seuls `--rejouer` (ou le test Rust `rows_test`/`convergence_test`
 qui relit le miroir) contredit un compteur Python consonge a la main.
 
-Usage : python3 rust-version/tests/check_manifeste_preuves.py [--rejouer]
-        python3 rust-version/tests/check_manifeste_preuves.py --manifeste <copie>
+Usage : python3 tests/check_manifeste_preuves.py [--rejouer]
+        python3 tests/check_manifeste_preuves.py --manifeste <copie>
 """
 
 from __future__ import annotations
@@ -69,8 +69,8 @@ PY_ROWS = ICI / "py_rows"
 # independamment du generateur : si les deux listes divergent, rien n'est
 # recevable, ce qui est la reponse desiree a une divergence de convention.
 NOMS_MIROIRS = {"kunai.jsonl.gz": "jsonl.gz", "kunai.parquet.gz": "parquet.gz"}
-ARBORESCENCES_MIROIRS = ["rust-version/tests/readme_gt_sources",
-                         "rust-version/tests/sources_preuves", "logs/ngsoti"]
+ARBORESCENCES_MIROIRS = ["tests/readme_gt_sources",
+                         "tests/sources_preuves", "logs/ngsoti"]
 
 TESTS_RUST = ["cli_test.rs", "report_test.rs", "report_truth_test.rs",
               "convergence_test.rs", "rows_test.rs", "rules_test.rs",
@@ -500,7 +500,7 @@ def verifier(manifeste: Path, rejouer: bool) -> int:
                           f"[{','.join(sorted(doit)) or 'AUCUN'}]")
 
     # 5. fixtures de lignes : le corpus suivi doit matcher le manifeste Python
-    fichiers_attendus = {f"rust-version/tests/{c}" for c in
+    fichiers_attendus = {f"tests/{c}" for c in
                          fixtures_lignes_attendues(corpus_lignes())}
     fichiers_declares = {l[2] for l in fixtures if l[1].endswith(".parquet")}
     if fichiers_attendus != fichiers_declares:

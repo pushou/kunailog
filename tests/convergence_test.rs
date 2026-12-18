@@ -25,11 +25,11 @@ use serde_json::Value;
 /// NOISE_LOCK de rules_test : la reproductibilite fait partie de la validation.
 static NOISE_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
-/// Racine du dépôt parent (le crate est dans `rust-version/`).
+/// Racine du dépôt parent (le crate est dans `./`).
 fn repo_root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
         .parent()
-        .expect("rust-version est fils du depot")
+        .expect("le crate est à la racine du depot")
         .to_path_buf()
 }
 

@@ -42,7 +42,7 @@ A chaque injection adressee, le verificateur doit rendre un code de sortie
 NON NUL et « ECHEC ». Si une injection adressee passe sans plainte, ce script
 sort en echec : la preuve de contradiction est inoperante.
 
-Usage : python3 rust-version/tests/test_verificateur_contredit.py [--rejouer]
+Usage : python3 tests/test_verificateur_contredit.py [--rejouer]
 """
 
 import hashlib

@@ -168,8 +168,8 @@ if [ -n "$WRITE" ]; then
         fi
         case "${!v}" in (*[!0-9]*|"") echo "ERREUR: $v doit etre un entier, lu « ${!v} »." >&2; exit 2 ;; esac
     done
-    if [ -e "$REPO/rust-version/$WRITE" ]; then
-        echo "ERREUR: $REPO/rust-version/$WRITE existe deja." >&2
+    if [ -e "$REPO/./$WRITE" ]; then
+        echo "ERREUR: $REPO/./$WRITE existe deja." >&2
         echo "   Retirez-le explicitement si le remplacement est voulu." >&2
         exit 4
     fi
@@ -184,7 +184,7 @@ if [ -n "$SMOKE" ]; then
 fi
 # Les 3 formats annoncés par le README : .jsonl.gz, .jsonl brut, .parquet aplati.
 EXTS=(kunai.jsonl.gz kunai.jsonl kunai.jsonl.parquet)
-REGISTRE="$REPO/rust-version/tests/readme_gt_sources.tsv"
+REGISTRE="$REPO/tests/readme_gt_sources.tsv"
 
 # --- garde-fou 0 : registre des sources contractuelles -----------------------
 # AVANT toute capture, chaque source doit avoir exactement les octets que le
@@ -524,7 +524,7 @@ annonce_produit() { # <fichiers...> -> premier BASENAME *.parquet rencontre
 #                                    extension retiree) + `_` + ids (virgules ->
 #                                    soulignes) + `.parquet`
 # REGLES DE CONVERSION : la source unique est le fichier VERSIONNE
-# `rust-version/tests/regles_conversion.tsv` (role, ext, verdict, code_porte).
+# `tests/regles_conversion.tsv` (role, ext, verdict, code_porte).
 # Rien n'est codé en dur ici : le harnais, le manifesteur et l'auditeur lisent
 # le MEME fichier, dont le sha256 est consigne dans `_provenance`. Modifier une
 # regle change donc la signature de l'edition, ce qui est voulu : une regle est
@@ -536,7 +536,7 @@ annonce_produit() { # <fichiers...> -> premier BASENAME *.parquet rencontre
 # arguments de la ligne de commande (`--output`, liste d'evenements).
 # `REPO` est exporte par le harnais : la regle vient du MEME fichier versionne
 # que lit le manifesteur, jamais d'une copie locale au gabarit.
-REGLES_FICHIER="${REGLES_FICHIER:-$REPO/rust-version/tests/regles_conversion.tsv}"
+REGLES_FICHIER="${REGLES_FICHIER:-$REPO/tests/regles_conversion.tsv}"
 [ -f "$REGLES_FICHIER" ] || { printf 'GARDE-FOU: fichier de regles de conversion introuvable: %s\n' "$REGLES_FICHIER" >&2; exit 2; }
 regle_champ() { # <role> <ext> <numero de colonne> -> champ, vide si inconnu
     awk -F'\t' -v r="$1" -v e="$2" -v c="$3" \
@@ -724,7 +724,7 @@ TPL
 # Liste des regles AFFIRMEES, derivee DU FICHIER versionne : ni le harnais ni
 # le manifesteur n'en gardent une copie. `LOG_REGLES` est passe aux gabarits,
 # qui y consignent ce qu'ils ont reellement exerce.
-REGLES_FICHIER="$REPO/rust-version/tests/regles_conversion.tsv"
+REGLES_FICHIER="$REPO/tests/regles_conversion.tsv"
 REGLES_DECLAREES=$(awk -F'\t' '!/^#/ && $1!="role" && NF>=3 {printf "%s:%s=%s ", $1,$2,$3}' "$REGLES_FICHIER")
 LOG_REGLES="$OUT/log_regles.txt"
 controle_regles() {
@@ -1142,7 +1142,7 @@ PREVARR=()
 # autres formats. Le drapeau le DECLINE explicitement aupres du manifesteur, qui
 # le consigne dans `_regles.regles_conversion.non_exercees`. Un run complet ne
 # l'utilise jamais : chez lui, une regle non exercee est une faute bloquante.
-GT_REPO="$REPO" python3 "$REPO/rust-version/tests/gen_readme_gt_manifest.py" "$OUT" \
+GT_REPO="$REPO" python3 "$REPO/tests/gen_readme_gt_manifest.py" "$OUT" \
     "${PREVARR[@]}" "${NOUVELLEARR[@]}" "${AJOUTESARR[@]}" \
     ${SMOKE:+--perimetre-reduit}
 rc=$?
@@ -1162,7 +1162,7 @@ if [ -n "$WRITE" ]; then
     # ses PROPRE racines au controle de fuite (il les connait, il ne les ecrit
     # pas dans le depot) et exige les comptes DECLARES : un total de cas qui
     # bouge est une decision, pas une surprise.
-    python3 "$REPO/rust-version/tests/audit_readme_gt.py" "$OUT/gt.json" \
+    python3 "$REPO/tests/audit_readme_gt.py" "$OUT/gt.json" \
         --depot "$REPO" \
         --attendu "${GT_CAS_ATTENDUS:?promotion: exiger GT_CAS_ATTENDUS=<total de cas>}" \
         --min-conversions "${GT_CONV_ATTENDUES:?promotion: exiger GT_CONV_ATTENDUES=<cas de conversion>}" \
@@ -1171,7 +1171,7 @@ if [ -n "$WRITE" ]; then
         echo "REFUS: l'audit de promotion a echoue; rien n'est versionne." >&2
         exit 6
     fi
-    dest="$REPO/rust-version/$WRITE"
+    dest="$REPO/./$WRITE"
     if [ -e "$dest" ]; then
         echo "REFUS: $dest existe deja (ne jamais ecraser une verite terrain)." >&2
         echo "Supprime-le explicitement si le remplacement est voulu." >&2
@@ -1179,5 +1179,5 @@ if [ -n "$WRITE" ]; then
     fi
     mkdir -p "$(dirname "$dest")"
     cp "$OUT/gt.json" "$dest"
-    echo "manifeste versionne: rust-version/$WRITE"
+    echo "manifeste versionne: ./$WRITE"
 fi

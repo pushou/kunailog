@@ -14,4 +14,4 @@ if [ $# -lt 1 ]; then
     exit 1
 fi
 
-nu scripts/kunai_to_parquet.nu "$@"
+nu kunai_to_parquet.nu "$@"

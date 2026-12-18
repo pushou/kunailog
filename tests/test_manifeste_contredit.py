@@ -51,8 +51,8 @@ succès de la preuve de contradiction.
 Sortie : 0 si toutes les falsifications sont contredites ET le témoin passe ;
 1 sinon, avec la liste des falsifications NON DETECTEES (le filet est troué).
 
-Usage : python3 rust-version/tests/test_manifeste_contredit.py
-        python3 rust-version/tests/test_manifeste_contredit.py --sans-clone
+Usage : python3 tests/test_manifeste_contredit.py
+        python3 tests/test_manifeste_contredit.py --sans-clone
 """
 
 import re
@@ -160,7 +160,7 @@ def falsif_cle_inventee(entetes, corps):
 
 def falsif_fixture_fantome(entetes, corps):
     l = next(l for l in corps if l[COL["type"]] == "fixture")
-    l[COL["fichier"]] = "rust-version/tests/fixture_inexistante.parquet"
+    l[COL["fichier"]] = "tests/fixture_inexistante.parquet"
     l[COL["sha256"]] = "0" * 64
     return "n'est pas dans HEAD"
 
@@ -256,8 +256,8 @@ def family_b(dirs: Path) -> list[str]:
     racine = worktree(dirs)
     if racine is None:
         return []
-    verif_b = racine / "rust-version" / "tests" / "check_manifeste_preuves.py"
-    man_b = racine / "rust-version" / "tests" / "preuve_manifest.tsv"
+    verif_b = racine / "." / "tests" / "check_manifeste_preuves.py"
+    man_b = racine / "." / "tests" / "preuve_manifest.tsv"
 
     def jouer():
         r = subprocess.run([sys.executable, str(verif_b)],
@@ -271,7 +271,7 @@ def family_b(dirs: Path) -> list[str]:
                 f"verificateur, la famille B ne prouverait rien :\n{sortie}"]
 
     # 15. un fichier de preuve modifie sur le disque, blob de HEAD intact
-    cible = racine / "rust-version" / "tests" / "readme_gt.json"
+    cible = racine / "." / "tests" / "readme_gt.json"
     original = cible.read_bytes()
     cible.write_bytes(original + b"\n")
     code, sortie = jouer()
@@ -286,7 +286,7 @@ def family_b(dirs: Path) -> list[str]:
     entetes, corps = lire(man_b)
     cle = next(l[COL["cle"]] for l in corps
                if l[COL["type"]] == "fixture" and l[COL["cle"]].endswith(".parquet"))
-    fichier = racine / "rust-version" / "tests" / cle
+    fichier = racine / "." / "tests" / cle
     octets = fichier.read_bytes()
     fichier.unlink()
     code, sortie = jouer()

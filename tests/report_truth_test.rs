@@ -273,12 +273,12 @@ fn premiere_differences_md(md_produit: &[u8], md_ref: &[u8]) -> Option<(usize, S
     ))
 }
 
-/// Racine du dépôt parent (le crate est dans `rust-version/`), comme dans
+/// Racine du dépôt parent (le crate est dans `./`), comme dans
 /// `tests/report_test.rs` et `tests/cli_test.rs`.
 fn repo_root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
         .parent()
-        .expect("rust-version est fils du dépôt")
+        .expect("le crate est à la racine du dépôt")
         .to_path_buf()
 }
 

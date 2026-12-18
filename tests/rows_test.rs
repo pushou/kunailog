@@ -34,11 +34,11 @@ use serde_json::Value;
 /// lisible sans masquer le diagnostic).
 const MAX_DIFF_ROWS: usize = 5;
 
-/// Racine du depot (le crate est dans `rust-version/`).
+/// Racine du depot (le crate est dans `./`).
 fn repo_root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
         .parent()
-        .expect("rust-version est fils du depot")
+        .expect("le crate est à la racine du depot")
         .to_path_buf()
 }
 
@@ -223,7 +223,7 @@ fn fidelity_rows_comparaison_complete() {
         eprintln!(
             "fidelity_rows desactivee : definir KUNAI_ROWS=1 pour la jouer.\n\
              Generer au prealable la fixture avec : `python3 tests/gen_py_rows.py`\n\
-             (depuis rust-version/, elle produit tests/py_rows/)."
+             (depuis ./, elle produit tests/py_rows/)."
         );
         return;
     }
@@ -234,7 +234,7 @@ fn fidelity_rows_comparaison_complete() {
     if !manifest_path.exists() {
         eprintln!(
             "fixture absente : {} introuvable.\n\
-             Generer la verite terrain avec : `python3 tests/gen_py_rows.py` (depuis rust-version/).",
+             Generer la verite terrain avec : `python3 tests/gen_py_rows.py` (depuis ./).",
             manifest_path.display()
         );
         return;

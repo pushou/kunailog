@@ -361,7 +361,7 @@ def text_entry(raw, out, neu):
     return e, None
 
 
-REGLES_CHEMIN = "rust-version/tests/regles_conversion.tsv"
+REGLES_CHEMIN = "tests/regles_conversion.tsv"
 
 
 def lire_regles(repo):
@@ -738,14 +738,14 @@ def provenance(out, repo, neu):
         "commit_depot": git("rev-parse", "HEAD"),
         "branches": git("rev-parse", "--abbrev-ref", "HEAD"),
         "script_nushell_portes": scripts,
-        "harnais": {"chemin": "rust-version/tests/gen_readme_gt.sh",
-                    "sha256": shafile(os.path.join(repo, "rust-version/tests",
+        "harnais": {"chemin": "tests/gen_readme_gt.sh",
+                    "sha256": shafile(os.path.join(repo, "./tests",
                                                    "gen_readme_gt.sh"))},
-        "manifesteur": {"chemin": "rust-version/tests/gen_readme_gt_manifest.py",
+        "manifesteur": {"chemin": "tests/gen_readme_gt_manifest.py",
                         "sha256": shafile(os.path.abspath(__file__))},
-        "registre_sources": {"chemin": "rust-version/tests/readme_gt_sources.tsv",
+        "registre_sources": {"chemin": "tests/readme_gt_sources.tsv",
                              "sha256": shafile(os.path.join(
-                                 repo, "rust-version/tests",
+                                 repo, "./tests",
                                  "readme_gt_sources.tsv"))},
         # Les REGLES DE CONVERSION sont versionnees et signees : « une entree
         # deja parquet est refusee », « un .gz fait paniquer setFilename » sont
@@ -907,7 +907,7 @@ def main():
     a = ap.parse_args()
     out = a.out
     repo = os.path.abspath(os.path.join(out, "..", "..", ".."))
-    if not os.path.exists(os.path.join(repo, "rust-version")):
+    if not os.path.exists(os.path.join(repo, ".")):
         # repli : le harnais nous passe le depot via l'environnement
         repo = os.environ.get("GT_REPO", repo)
     neu = Neutral(out, repo)

@@ -14,7 +14,7 @@ Pre-requis : les sources locales (gitignorees) doivent exister :
   - logs/ngsoti/<hash>/kunai.jsonl.parquet.
 
 Usage :
-    python3 tests/gen_py_counts.py            # depuis rust-version/
+    python3 tests/gen_py_counts.py            # depuis ./
 """
 from __future__ import annotations
 
@@ -23,9 +23,9 @@ import sys
 import tempfile
 from pathlib import Path
 
-# racine du depot parent (ce fichier vit dans rust-version/tests/)
+# racine du depot parent (ce fichier vit dans tests/)
 ROOT = Path(__file__).resolve().parents[2]
-REFS = ROOT / "rust-version" / "tests" / "py_all_refs.json"
+REFS = ROOT / "." / "tests" / "py_all_refs.json"
 
 sys.path.insert(0, str(ROOT))
 

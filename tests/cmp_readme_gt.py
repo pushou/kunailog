@@ -3,7 +3,7 @@
 
 Outil d'AUDITERIE, distinct du manifesteur : il ne regenerate rien, il dit si
 une nouvelle edition contredit la precedente. Il sert a la promotion
-(`rust-version/tests/readme_gt.json`) et repond a la seule question qui vaille :
+(`tests/readme_gt.json`) et repond a la seule question qui vaille :
 
     les 208 cas deja figes ont-ils change de comportement ?
 

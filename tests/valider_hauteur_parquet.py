@@ -8,7 +8,7 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent.parent
 spec = importlib.util.spec_from_file_location(
-    'chk', str(BASE / 'rust-version/tests/check_parite_rust_nu.py'))
+    'chk', str(BASE / 'tests/check_parite_rust_nu.py'))
 m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)
 

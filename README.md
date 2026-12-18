@@ -21,12 +21,12 @@ kunailog/
 │   ├── report.rs            # Report generation (markdown, JSON, parquet)
 │   ├── cfg.rs               # Configuration and rules
 │   └── rules.rs             # Detection rules
-├── scripts/                  # Nushell scripts (visualization only)
-│   ├── kunai_detect_compromise.nu # Detection (historical Nushell version)
-│   └── kunai_filter_events.nu     # Filtering (historical Nushell version)
-├── tests/                    # Parity tests and validation
-├── thrift/                   # Thrift Compact decoder (kunai format)
-├── nukunai/                  # Sub-repo (historical Nushell version)
+├── *.nu                     # Nushell scripts (detection, filtering, conversion)
+├── kunai_py/                # Python port (polars) for parity testing
+├── kunai_rules/             # Detection rules (common pool + vendored submodules)
+├── scripts/                 # Bash wrappers for Nushell scripts
+├── tests/                   # Parity tests and validation
+├── thrift/                  # Thrift Compact decoder (kunai format)
 ├── misp.iocs                # MISP IOC (88 MB, 488,105 IOC)
 ├── Cargo.toml               # Rust dependencies
 └── README.md                # This file
@@ -293,15 +293,17 @@ python3 tests/gen_parite_rust_nu.py
 python3 tests/check_parite_rust_nu.py
 ```
 
-## Sub-repo nukunai
+## Historical Nushell Version
 
-The `nukunai/` directory contains the historical Nushell version of the project, preserved for:
+The Nushell scripts (`*.nu`) are the historical version of the project, now integrated into the main repository. They are preserved for:
 
 - **Reference**: Comparison with the Rust version
 - **Compatibility**: Existing scripts that depend on the Nushell version
 - **Development**: Parity tests and validation
 
 The Nushell version is no longer actively developed. The Rust version is the reference for all operations (conversion, filtering, detection).
+
+The original `nukunai` repository has been archived. See `NUKUNAI_README.md` for the original Nushell documentation.
 
 ## License
 

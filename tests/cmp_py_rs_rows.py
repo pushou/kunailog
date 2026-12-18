@@ -30,9 +30,9 @@ from pathlib import Path
 
 import polars as pl
 
-# racine du depot parent (ce fichier vit dans rust-version/tests/)
+# racine du depot parent (ce fichier vit dans tests/)
 ROOT = Path(__file__).resolve().parents[2]
-PY = ROOT / "rust-version/tests/py_rows"
+PY = ROOT / "tests/py_rows"
 RS = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(tempfile.gettempdir()) / "py_rows_rs"
 
 manifest = json.loads((PY / "manifest.json").read_text())

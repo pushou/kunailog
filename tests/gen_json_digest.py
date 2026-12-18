@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generateur du fixture `rust-version/tests/report_json_digest.json`.
+"""Generateur du fixture `tests/report_json_digest.json`.
 
 ROLE
 -----

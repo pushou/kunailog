@@ -35,7 +35,7 @@ Deux regimes :
 Code de sortie : 0 si le contrat relu concordait avec les faits, 1 sinon.
 Chaque divergence est listee, precedee de la section qui la porte.
 
-Usage : python3 rust-version/tests/check_parite_rust_nu.py [--rejouer] [--tsv fichier]
+Usage : python3 tests/check_parite_rust_nu.py [--rejouer] [--tsv fichier]
 
 `--tsv fichier` lit un contrat de test au lieu de `parite_rust_nu.tsv`
 (utile pour prouver que le verificateur CONTREDIT un contrat corrompu).
@@ -54,13 +54,13 @@ import tempfile
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent.parent
-TESTS = BASE / "rust-version" / "tests"
+TESTS = BASE / "." / "tests"
 GT_PATH = TESTS / "readme_gt.json"
 GISE_PATH = TESTS / "readme_gt_sources.tsv"
 REGLES_PATH = TESTS / "regles_conversion.tsv"
 HARNESS_PATH = TESTS / "gen_readme_gt.sh"
 OUT_PATH = TESTS / "parite_rust_nu.tsv"
-DEFAULT_BIN = BASE / "rust-version" / "target" / "release" / "nukunai_rust"
+DEFAULT_BIN = BASE / "." / "target" / "release" / "nukunai_rust"
 
 COLONNES = ["script", "role", "invocation", "option", "statut", "preuve",
             "attendu", "code_rust", "cle", "notes"]
@@ -762,7 +762,7 @@ def verifier(binp: Path, rejouer: bool, tsv_path=None) -> int:
     premiere_ligne = "# Contrat de divergence CLI Rust / Nushell — GENERE, ne pas editer a la main."
     if en_tete and en_tete[0] != premiere_ligne:
         ecart("identite", f"ligne 1 = {en_tete[0]!r}, attendu {premiere_ligne!r}")
-    if "# Verifier   : python3 rust-version/tests/check_parite_rust_nu.py" not in en_tete:
+    if "# Verifier   : python3 tests/check_parite_rust_nu.py" not in en_tete:
         ecart("identite", "la ligne « Verifier : … check_parite_rust_nu.py » manque")
     provenance = {}
     for ligne in en_tete:

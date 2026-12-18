@@ -39,13 +39,13 @@ from pathlib import Path
 import polars as pl
 
 BASE = Path(__file__).resolve().parent.parent.parent
-TESTS = BASE / "rust-version" / "tests"
+TESTS = BASE / "." / "tests"
 GT_PATH = TESTS / "readme_gt.json"
 GISE_PATH = TESTS / "readme_gt_sources.tsv"
 REGLES_PATH = TESTS / "regles_conversion.tsv"
 HARNESS_PATH = TESTS / "gen_readme_gt.sh"
 OUT_PATH = TESTS / "parite_rust_nu.tsv"
-DEFAULT_BIN = BASE / "rust-version" / "target" / "release" / "nukunai_rust"
+DEFAULT_BIN = BASE / "." / "target" / "release" / "nukunai_rust"
 
 # PERIMETRE : chaque fichier .nu du depot ET chaque namespace de cas GT recoit
 # une classification, verifiee. Rien n'est oublie : le generateur echoue si un
@@ -1070,8 +1070,8 @@ def main():
                "binaire": fsha(binp)}
     entetes = [
         "# Contrat de divergence CLI Rust / Nushell — GENERE, ne pas editer a la main.",
-        "# Regenerer : python3 rust-version/tests/gen_parite_rust_nu.py [chemin du binaire]",
-        "# Verifier   : python3 rust-version/tests/check_parite_rust_nu.py",
+        "# Regenerer : python3 tests/gen_parite_rust_nu.py [chemin du binaire]",
+        "# Verifier   : python3 tests/check_parite_rust_nu.py",
         "#",
         "# Chaque ligne est un FAIT MESURE. Aucun statut n'est saisi par un humain, et",
         "# aucune parite n'est affirmee sans l'une des preuves nommee ci-dessous.",
