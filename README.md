@@ -183,8 +183,8 @@ The engine detects 9 compromise families:
 
 The `misp.iocs` file contains 488,105 indicators of compromise retrieved from:
 
-- **Personal MISP instance**: `your-misp-instance.fr`
-- **ANSSI feed**: `misp.cert.ssi.gouv.fr`
+- **MISP instance**: your own MISP instance (not included in this repository)
+- **ANSSI feed**: `misp.cert.ssi.gouv.fr` (public feed)
 
 ### Distribution by type
 
@@ -197,14 +197,46 @@ The `misp.iocs` file contains 488,105 indicators of compromise retrieved from:
 | hostname | 2,719 |
 | sha1 | 2,117 |
 
-### Updating IOC
+### Generating IOC
 
-To update IOC from MISP:
+To generate `misp.iocs` from your own MISP instance:
+
+1. **Install pykunai**:
 
 ```bash
-# Use pykunai tool
-misp-to-kunai -c /path/to/config.toml -l 2000 --all -o misp.iocs
+uv tool install pykunai
 ```
+
+2. **Create a configuration file** (`config.toml`):
+
+```toml
+[misp]
+url = "https://your-misp-instance.fr"
+api_key = "YOUR_API_KEY_HERE"
+ssl = false
+enable = true
+
+# Optional: add public feeds
+[[misp-feeds]]
+name = "CIRCL OSINT Feed"
+url = "https://www.circl.lu/doc/misp/feed-osint/"
+enable = true
+
+[[misp-feeds]]
+name = "ANSSI Feed"
+url = "https://misp.cert.ssi.gouv.fr/feed-misp/"
+enable = true
+```
+
+3. **Generate the IOC file**:
+
+```bash
+misp-to-kunai -c config.toml -l 2000 --all -o misp.iocs
+```
+
+**Note**: Replace `YOUR_API_KEY_HERE` with your actual MISP API key. The API key can be found in your MISP instance under "Automation" → "List keys" or "Sync actions" → "List keys".
+
+**Note**: The `misp.iocs` file is not included in this repository (88 MB, gitignored). You must generate it yourself using the command above.
 
 ## Performance
 
