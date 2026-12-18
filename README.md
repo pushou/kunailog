@@ -129,14 +129,16 @@ Analyze logs with the detection engine:
 To explore data interactively:
 
 ```bash
-# Explore a parquet file (schema, shape, summary statistics)
+# Explore a parquet file interactively (convert to Nushell values, then explore)
+nu -c "polars open events.log.parquet | polars into-nu | explore"
+
+# Or use polars commands directly for schema/shape/summary
 nu -c "polars open events.log.parquet | polars schema"
 nu -c "polars open events.log.parquet | polars shape"
 nu -c "polars open events.log.parquet | polars summary"
 
 # Explore detection results
-nu -c "polars open scanresult20261218_102049/detections_connect.parquet | polars schema"
-nu -c "polars open scanresult20261218_102049/detections_connect.parquet | polars summary"
+nu -c "polars open scanresult20261218_102049/detections_connect.parquet | polars into-nu | explore"
 ```
 
 ### Complete Example: End-to-End Pipeline
@@ -158,9 +160,8 @@ nu -c "polars open scanresult20261218_102049/detections_connect.parquet | polars
 #   ├── detections_connect.parquet
 #   └── detections_send_data.parquet
 
-# 4. Explore results
-nu -c "polars open scanresult20261218_103045/detections_connect.parquet | polars schema"
-nu -c "polars open scanresult20261218_103045/detections_connect.parquet | polars summary"
+# 4. Explore results interactively
+nu -c "polars open scanresult20261218_103045/detections_connect.parquet | polars into-nu | explore"
 ```
 
 **Performance** (with `misp.iocs` of 88 MB):
