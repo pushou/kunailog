@@ -74,7 +74,7 @@ def _default_defs() -> dict[str, list[Any]]:
             '172.65.', '104.18.', '172.64.',   # GitLab (Cloudflare)
             '104.16.', '104.17.', '104.19.',   # Cloudflare public
             '2a04:4e42',                       # Cloudflare IPv6 (crates.io egress)
-            'registry.local',          # Docker Hub / docker.io registry mirror
+            'registry.local',                    # Docker Hub / docker.io registry mirror
             '52.85.', '52.84.', '52.222.',     # aws CloudFront (apt Debian)
             '3.174.', '18.161.', '18.160.',    # aws global accelerator (apt Debian)
             '13.248.', '13.224.', '13.35.',    # aws CloudFront (apt Debian)
@@ -82,7 +82,7 @@ def _default_defs() -> dict[str, list[Any]]:
             '143.204.', '99.84.', '99.83.',    # aws CloudFront (apt Debian)
             '76.223.', '15.197.', '3.33.',     # aws Global Accelerator/CloudFront (apt Debian)
             '172.67.', '104.21.',              # Cloudflare (apt Debian deb.debian.org)
-            '10.0.',                           # NTP/paquets/miroirs locaux
+            '10.0.',                            # NTP/paquets/miroirs locaux
         ],
         # Ports de service vers lesquels un "public_egress"/"send_data" n'est PAS
         # suspect quand la destination est deja allowlistee.

@@ -766,7 +766,7 @@ fn escape_literals_parity() {
     let got = join_escaped(&prefixes);
     assert_eq!(
         got,
-        r#"151\.101\.|10\.6\.|::ffff:172\.16\.|pool\.ntp\.org|a\+b|c\(d\)|e\[f\]|g\{h\}|i\$j|k\^l|m\|n|o\\p|q\*r|s\?t"#,
+        r#"151\.101\.|10\.0\.|::ffff:172\.16\.|pool\.ntp\.org|a\+b|c\(d\)|e\[f\]|g\{h\}|i\$j|k\^l|m\|n|o\\p|q\*r|s\?t"#,
         "escape_literals diverge"
     );
 }

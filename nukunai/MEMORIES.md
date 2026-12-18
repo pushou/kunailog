@@ -476,7 +476,7 @@ par les allowlists ELK seules (connect 386→384, send_data 24311→24307) : il 
 cause racine était ailleurs que dans les `command_line` ELK.
 
 **Diagnostic** : kunai rend `dst_public=true` pour des adresses **IPv4-mappées `::ffff:` privées
-RFC1918** du réseau docker interne (`::ffff:10.0.255.134`, `::ffff:172.19.0.8`, `::ffff:127.0.0.1`).
+RFC1918** du réseau docker interne (`::ffff:10.0.2.134`, `::ffff:172.19.0.8`, `::ffff:127.0.0.1`).
 La colonne source `dst_public` est donc **erronée** pour ces plages : le trafic hôte/docker
 interne (logstash `[http_output]>w` vers logstash/ES, elasticsearch `elastic..][T#N]` entre nœuds)
 est qualifié à tort de `public_egress`.
@@ -489,7 +489,7 @@ est qualifié à tort de `public_egress`.
 C2 externe → ce n'est pas de l'egress public.
 
 **Résultat sur le registre tpot (profil par défaut `all`)** :
-- connect 384 → **0** (tout `::ffff:10.0.255.134` interne).
+- connect 384 → **0** (tout `::ffff:10.0.2.134` interne).
 - send_data 24307 → **54** : restent UNIQUEMENT les destinations réellement PUBLIQUES
   (`51.89.235.201` OVH ×51, `16.176.125.169` CloudFront ×2, `52.180.136.250` Azure ×1) = le vrai
   signal d'exfiltration à investiguer. Aucun RFC1918 survivant.
