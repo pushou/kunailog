@@ -1,0 +1,34 @@
+# Detects network connections from hardware forensic tools — these tools have no legitimate network activity.
+---
+name: bin_forensics_hardware.connect.detection
+type: detection
+meta:
+  tags: [
+      "bin_forensics_hardware",
+      #### #### #### #### #### #### #### #### #### #### #### ####
+      "type_detection",
+      #### #### #### #### #### #### #### #### #### #### #### ####
+      "event_connect",
+      #### #### #### #### #### #### #### #### #### #### #### ####
+      "T1005", "data_from_local_system",
+    ]
+  authors: [" hyde - Benjamin Collas - DIGISQUAD - https://www.digisquad.com"]
+  attack: [ T1005 ]
+  # Data from Local System
+  comments:
+    - detection rule - identify CONNECT - apply on bin - bin_forensics_hardware_list.dependency
+
+#### #### #### #### #### #### #### #### #### #### #### #### #### #### #### ####
+
+match-on:
+  events:
+    kunai: [connect]
+
+matches:
+  $bin_dep_01: rule( bin_forensics_hardware_list.dependency)
+condition: $bin_dep_01
+
+#### #### #### #### #### #### #### #### #### #### #### #### #### #### #### ####
+severity: 9 # # This should not happen daily
+#### #### #### #### #### #### #### #### #### #### #### #### #### #### #### ####
+

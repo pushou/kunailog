@@ -1,0 +1,72 @@
+# Données volumineuses / artefacts
+*.parquet
+*.gz
+*.log
+kunai_to_parquet.py
+__pycache__/
+
+# Répertoire de logs analysés et résultats de scan (à ne jamais versionner)
+logs/
+scanresult*/
+
+# Artefacts de compilation Rust
+rust-version/target/
+
+# Configuration locale de sessions / thèmes (UI, non liée aux scripts)
+sessions/
+themes/
+./kunai_tpot
+
+# CORPUS DE PREUVE OBLIGATOIRE — la regle generale `*.parquet`, `*.gz`, `*.log`
+# plus haut interdirait ces fichiers, mais sans blob git leur sha256 ne prouve
+# rien : ils peuvent etre remplaces, supprimes ou absent d'un clone propre sans
+# aucune trace. Un clone propre doit pouvoir jouer la preuve obligatoire
+# complete, donc ces entrees sont contractuelles et explicitement exceptees ici
+# (pas de `git add -f` silencieux, qui survivrait ni a un `git clean` ni a une
+# relecture du depot).
+
+# Verite terrain des lignes de detection (fixture GENEEE par
+# rust-version/tests/gen_py_rows.py). Elle est generee, et versionnee quand
+# meme : c'est ce qui permet a un clone sans Python ni Polars de verifier
+# quand meme chaque ligne contre le resultat Python de reference, et a
+# `check_manifeste_preuves.py` de signaler toute divergence entre le corpus
+# genere ici et le corpus attendu.
+!rust-version/tests/py_rows/
+!rust-version/tests/py_rows/**/
+!rust-version/tests/py_rows/*.json
+!rust-version/tests/py_rows/**/*.parquet
+
+# MIROIRS CONTRACTUELS des sources de la verite terrain. Un exemplaire de
+# source trop lourd pour etre rejoue a la main est versionne compresse, dans un
+# repertoire nomme par la cle du contrat (sha256 complet de la source pour les
+# sources ngsoti, nom de source pour les deux autres).
+#
+# LA REIGNE EST D'ABORD SUR LE REPERTOIRE LUI-MEME : git ne descend pas dans un
+# repertoire qu'il a decide d'ignorer, donc une negation portee seulement sur le
+# fichier ne suffit pas. C'est ce qui a fait echouer silencieusement le miroir
+# `sources_preuves/events.log/` : le nom du repertoire `events.log` est capture
+# par la regle `*.log` du debut de ce fichier, et le fichier `.gz` a
+# l'interieur etait inaccessible sans un `git add -f` manuel. Reintegrer
+# l'arborescence complete rend la regle independante du nom de la cle.
+!rust-version/tests/readme_gt_sources/
+!rust-version/tests/readme_gt_sources/*/
+!rust-version/tests/readme_gt_sources/**/*.gz
+!rust-version/tests/sources_preuves/
+!rust-version/tests/sources_preuves/*/
+!rust-version/tests/sources_preuves/**/*
+
+# CAPTURES DU SCAN DE REFERENCE (celles que le README announce). Le rapport
+# Markdown et le rapport JSON de ce scan sont suivis, mais les Parquet de
+# captures produits par le MEME scan ne l'etaient pas : un test ne peut pas
+# verifier un artefact que git ignore, et un clone propre n'aurait que le
+# rapport. Ces Parquet sont la sortie reelle du moteur, famille par famille, et
+# sont contractes dans le manifeste par role propre (`capture_parquet_*`), donc
+# ils sont forces en git. Comme pour les miroirs, la reigne porte D'ABORD sur le
+# repertoire : git ne descend pas dans un repertoire qu'il a decide d'ignorer, et
+# une negation portee seulement sur le fichier serait muette.
+!rust-version/tests/readme_gt_sources/scanresult*/
+!rust-version/tests/readme_gt_sources/scanresult*/*.parquet
+
+# Le manifeste des preuves est un .tsv (jamais ignore), mais sa presence est
+# rappelee ici parce que c'est lui qui enumere toutes les lignes ci-dessus.
+!rust-version/tests/preuve_manifest.tsv

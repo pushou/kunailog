@@ -1,0 +1,34 @@
+[package]
+name = "nukunai_rust"
+version = "0.1.0"
+edition = "2021"
+
+# Workspace : `thrift` est le decodeur Thrift Compact extrait de ce test
+# (briefing Qwen Flash section 11). La racine du workspace est ce package, donc
+# `cargo test` a la racine continue de tout construire et de tout tester.
+[workspace]
+members = [".", "thrift"]
+
+[dependencies]
+# Decodeur Thrift Compact du test `lecture_parquet.rs` (second lecteur Parquet).
+nukunai_thrift = { path = "thrift" }
+# `dtype-i128` : les parquet kunai produits par pyarrow contiennent des colonnes
+# decimal/Int128 (ex. events.log) ; sans cette feature le lecteur lève
+# « Arrow datatype Int128 not supported by Polars ». polars-python l'accepte par
+# défaut, donc on l'active pour rester 1:1.
+polars = { version = "0.55", features = ["lazy", "parquet", "strings", "regex", "temporal", "rows", "json", "decompress", "csv", "is_in", "dtype-struct", "dtype-i128", "semi_anti_join", "diagonal_concat"] }
+flate2 = "1"
+serde_json = { version = "1", features = ["preserve_order"] }
+serde = { version = "1", features = ["derive"] }
+anyhow = "1"
+sha2 = "0.11.3"
+# Codec ZSTD pour le lecteur Parquet autonome des tests (`tests/lecture_parquet.rs`).
+# Les Parquet de capture de reference sont ecrits par le pipeline de reference
+# (arrow-cpp/Polars) en COMPRESSION_ZSTD + pages de dictionnaire : sans ce codec,
+# les faits logiques contractuels (hauteur, signature, digeste de lignes) n'ont
+# aucun second lecteur en Rust. `zstd` n'est PAS utilise par le moteur (`src/`) :
+# il ne sert qu'a prouver.
+zstd = "0.13"
+
+[profile.release]
+lto = "thin"
