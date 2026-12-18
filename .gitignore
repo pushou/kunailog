@@ -56,3 +56,12 @@ Thumbs.db
 # Jcode
 .jcode/
 BRIEFING_QWEN_FLASH.md
+
+# Données sensibles et volumineuses (ne jamais committer)
+nukunai/logs/
+nukunai/scratch*/
+nukunai/.scratch/
+nukunai/misp.iocs
+nukunai/events.log
+nukunai/kunai_rules/vendored/kunai-rules/_kunai-amd64
+nukunai/kunai_rules/vendored/community-rules/tests/baselines/
