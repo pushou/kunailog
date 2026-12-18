@@ -22,10 +22,10 @@ kunailog/
 │   ├── cfg.rs               # Configuration and rules
 │   └── rules.rs             # Detection rules
 ├── *.nu                     # Nushell scripts (detection, filtering, conversion)
-├── kunai_py/                # Python port (polars) for parity testing
+├── kunai_py/                # Python port (polars) for validation
 ├── kunai_rules/             # Detection rules (common pool + vendored submodules)
 ├── scripts/                 # Bash wrappers for Nushell scripts
-├── tests/                   # Parity tests and validation
+├── tests/                   # Tests and validation
 ├── thrift/                  # Thrift Compact decoder (kunai format)
 ├── misp.iocs                # MISP IOC (88 MB, 488,105 IOC)
 ├── Cargo.toml               # Rust dependencies
@@ -38,7 +38,7 @@ kunailog/
 
 - **Rust** 1.70+ (for compiling the engine)
 - **Nushell** 0.80+ (for visualization)
-- **Python 3.8+** (for parity tests)
+- **Python 3.8+** (for validation tests)
 
 ### Clone the repository
 
@@ -272,9 +272,6 @@ cargo build --release
 
 # Run tests
 cargo test
-
-# Verify parity with Nushell version
-python3 tests/gen_parite_rust_nu.py
 ```
 
 ### Code structure
@@ -286,25 +283,13 @@ python3 tests/gen_parite_rust_nu.py
 - **`src/cfg.rs`**: Configuration, rules, allowlists
 - **`src/rules.rs`**: Detection rules by family
 
-### Parity tests
-
-The project includes tests to verify parity between the Rust and Nushell versions:
-
-```bash
-# Generate parity contract
-python3 tests/gen_parite_rust_nu.py
-
-# Verify parity
-python3 tests/check_parite_rust_nu.py
-```
-
 ## Historical Nushell Version
 
 The Nushell scripts (`*.nu`) are the historical version of the project, now integrated into the main repository. They are preserved for:
 
 - **Reference**: Comparison with the Rust version
 - **Compatibility**: Existing scripts that depend on the Nushell version
-- **Development**: Parity tests and validation
+- **Development**: Validation tests
 
 The Nushell version is no longer actively developed. The Rust version is the reference for all operations (conversion, filtering, detection).
 
