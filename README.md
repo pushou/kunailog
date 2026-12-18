@@ -129,11 +129,14 @@ Analyze logs with the detection engine:
 To explore data interactively:
 
 ```bash
-# Explore a parquet file
-nu -c "polars open events.log.parquet | polars explore"
+# Explore a parquet file (schema, shape, summary statistics)
+nu -c "polars open events.log.parquet | polars schema"
+nu -c "polars open events.log.parquet | polars shape"
+nu -c "polars open events.log.parquet | polars summary"
 
 # Explore detection results
-nu -c "polars open scanresult20261218_102049/detections_connect.parquet | polars explore"
+nu -c "polars open scanresult20261218_102049/detections_connect.parquet | polars schema"
+nu -c "polars open scanresult20261218_102049/detections_connect.parquet | polars summary"
 ```
 
 ### Complete Example: End-to-End Pipeline
@@ -156,7 +159,8 @@ nu -c "polars open scanresult20261218_102049/detections_connect.parquet | polars
 #   └── detections_send_data.parquet
 
 # 4. Explore results
-nu -c "polars open scanresult20261218_103045/detections_connect.parquet | polars explore"
+nu -c "polars open scanresult20261218_103045/detections_connect.parquet | polars schema"
+nu -c "polars open scanresult20261218_103045/detections_connect.parquet | polars summary"
 ```
 
 **Performance** (with `misp.iocs` of 88 MB):
