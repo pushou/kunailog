@@ -4,30 +4,26 @@ Pipeline complet pour l'analyse de logs kunai (EDR événementiel) avec détecti
 
 ## Vue d'ensemble
 
-`kunailog` est un outil d'analyse forensique pour les logs [kunai](https://github.com/kunai-project), un EDR (Endpoint Detection and Response)开源 qui capture les événements système en temps réel. Le projet combine :
+`kunailog` est un outil d'analyse forensique pour les logs [kunai](https://github.com/kunai-project), un EDR (Endpoint Detection and Response) qui capture les événements système en temps réel. Le projet combine :
 
-- **Moteur de détection Rust** : Performance optimisée pour l'analyse de gros volumes de logs
-- **Scripts Nushell** : Utilitaires pour la conversion, le filtrage et l'exploration
+- **Moteur Rust** : Conversion, filtrage et détection optimisés pour la performance
+- **Visualisation Nushell** : Exploration interactive des données
 - **IOC MISP** : 488 105 indicateurs de compromission pour la détection de menaces connues
 
 ## Architecture
 
 ```
 kunailog/
-├── src/                      # Code Rust (moteur de détection)
-│   ├── main.rs              # CLI principal
+├── src/                      # Code Rust (moteur principal)
+│   ├── main.rs              # CLI principal (to-parquet, filter-events, scan)
 │   ├── engine.rs            # Moteur de détection (9 familles)
 │   ├── load.rs              # Chargement des données (parquet, ndjson, gz)
 │   ├── report.rs            # Génération des rapports (markdown, JSON, parquet)
 │   ├── cfg.rs               # Configuration et règles
 │   └── rules.rs             # Règles de détection
-├── scripts/                  # Scripts Nushell utilitaires
-│   ├── kunai_to_parquet.nu  # Conversion gz/jsonl → parquet
-│   ├── kunai_filter_events.nu # Filtrage par type d'événement
-│   ├── kunai_detect_compromise.nu # Détection (version Nushell)
-│   ├── to_parquet.sh        # Wrapper bash pour conversion
-│   ├── detect.sh            # Wrapper bash pour détection
-│   └── filter_events.sh     # Wrapper bash pour filtrage
+├── scripts/                  # Scripts Nushell (visualisation uniquement)
+│   ├── kunai_detect_compromise.nu # Détection (version Nushell historique)
+│   └── kunai_filter_events.nu     # Filtrage (version Nushell historique)
 ├── tests/                    # Tests de parité et validation
 ├── thrift/                   # Décodeur Thrift Compact (format kunai)
 ├── nukunai/                  # Sous-repo (version Nushell historique)
@@ -41,7 +37,7 @@ kunailog/
 ### Prérequis
 
 - **Rust** 1.70+ (pour compiler le moteur)
-- **Nushell** 0.80+ (pour les scripts utilitaires)
+- **Nushell** 0.80+ (pour la visualisation)
 - **Python 3.8+** (pour les tests de parité)
 
 ### Cloner le repository
@@ -61,40 +57,55 @@ Le binaire sera disponible dans `target/release/nukunai_rust`.
 
 ## Utilisation
 
-### Pipeline complet
+### Pipeline complet avec Rust
 
-Le pipeline typique se compose de trois étapes :
+Le pipeline complet s'effectue entièrement avec le moteur Rust :
 
 #### 1. Conversion en Parquet
 
-Convertir les logs kunai (`.gz` ou `.jsonl`) en format parquet pour des performances optimales :
+Convertir les logs kunai (`.gz` ou `.jsonl`) en format parquet :
 
 ```bash
-# Avec le wrapper bash
-./scripts/to_parquet.sh <fichier.gz|jsonl>
-
-# Ou directement avec Nushell
-nu scripts/kunai_to_parquet.nu <fichier.gz|jsonl>
-
-# Options avancées
-nu scripts/kunai_to_parquet.nu <fichier.gz> --infer-schema 500000 --eager
+./target/release/nukunai_rust to-parquet <fichier.gz|jsonl>
 ```
 
-**Performance** : ~44s pour un fichier de 44 Mo (44 000 événements).
+**Options** :
+- `--infer-schema <N>` : Lignes d'inférence du schéma (défaut : 200000)
+- `--noflat` : Ne pas aplatir data/info
+- `-o, --output <fichier>` : Nom du parquet de sortie
 
-#### 2. Détection de compromission
+**Exemple** :
+```bash
+./target/release/nukunai_rust to-parquet events.log.gz
+# Sortie : events.log.parquet
+```
+
+#### 2. Filtrage d'événements
+
+Filtrer les événements par type pour l'analyse :
+
+```bash
+./target/release/nukunai_rust filter-events <fichier.parquet> -e <ids> -s
+```
+
+**Options** :
+- `-e, --events <ids>` : Liste CSV d'event_id à conserver (ex: `1,5,6`)
+- `-s, --save` : Sauvegarder le résultat dans un parquet (nom : `<stem>_<ids>.parquet`)
+- `--infer-schema <N>` : Lignes d'inférence du schéma
+
+**Exemple** :
+```bash
+# Filtrer les événements 1, 5, 6 et sauvegarder
+./target/release/nukunai_rust filter-events events.log.parquet -e 1,5,6 -s
+# Sortie : events_1,5,6.parquet
+```
+
+#### 3. Détection de compromission
 
 Analyser les logs avec le moteur de détection :
 
 ```bash
-# Avec le wrapper bash (utilise Rust si compilé, sinon Nushell)
-./scripts/detect.sh <fichier.parquet> -I misp.iocs
-
-# Version Rust (recommandée pour la performance)
 ./target/release/nukunai_rust -I misp.iocs <fichier.parquet>
-
-# Version Nushell (compatible avec l'original)
-nu scripts/kunai_detect_compromise.nu -I misp.iocs <fichier.parquet>
 ```
 
 **Options principales** :
@@ -104,38 +115,54 @@ nu scripts/kunai_detect_compromise.nu -I misp.iocs <fichier.parquet>
 - `-I, --ioc <fichier>` : Fichier IOC MISP (JSONL)
 - `-x, --explore` : Mode exploration interactive
 
-**Performance** (avec `misp.iocs` de 88 Mo) :
-- **Rust** : 7.4s pour un fichier de 18 Mo
-- **Nushell** : 38.7s pour le même fichier
-
-#### 3. Filtrage d'événements
-
-Filtrer les événements par type pour l'exploration :
-
+**Exemple** :
 ```bash
-# Avec le wrapper bash
-./scripts/filter_events.sh <fichier.parquet> -e 1,5,6 -s
+# Détection complète avec IOC MISP
+./target/release/nukunai_rust -I misp.iocs events.log.parquet
 
-# Ou directement avec Nushell
-nu scripts/kunai_filter_events.nu <fichier.parquet> -e 1,5,6 -s
+# Détection d'une seule famille
+./target/release/nukunai_rust -f connect -I misp.iocs events.log.parquet
 ```
 
-**Options** :
-- `-e, --events <ids>` : IDs des événements à filtrer (ex: `1,5,6`)
-- `-s, --save` : Sauvegarder le résultat dans un fichier parquet
+### Visualisation avec Nushell
 
-### Exemple complet
+Pour explorer les données de manière interactive :
+
+```bash
+# Explorer un fichier parquet
+nu -c "polars open events.log.parquet | polars explore"
+
+# Explorer les résultats d'une détection
+nu -c "polars open scanresult20261218_102049/detections_connect.parquet | polars explore"
+```
+
+### Exemple complet : Pipeline de bout en bout
 
 ```bash
 # 1. Convertir un fichier kunai en parquet
-./scripts/to_parquet.sh /path/to/kunai/events.log.gz
+./target/release/nukunai_rust to-parquet /path/to/kunai/events.log.gz
+# → events.log.parquet (18 Mo)
 
-# 2. Analyser avec détection de compromission
-./scripts/detect.sh events.log.parquet -I misp.iocs -f all
+# 2. Filtrer les événements réseau (connect=1, send_data=5)
+./target/release/nukunai_rust filter-events events.log.parquet -e 1,5 -s
+# → events_1,5.parquet
 
-# 3. Explorer les événements suspects
-./scripts/filter_events.sh events.log.parquet -e 1,5,6 -s
+# 3. Analyser avec détection de compromission
+./target/release/nukunai_rust -I misp.iocs events_1,5.parquet
+# → scanresult20261218_103045/
+#   ├── kunai_connect34_send_data29.md
+#   ├── kunai_connect34_send_data29.json
+#   ├── detections_connect.parquet
+#   └── detections_send_data.parquet
+
+# 4. Explorer les résultats
+nu -c "polars open scanresult20261218_103045/detections_connect.parquet | polars explore"
 ```
+
+**Performance** (avec `misp.iocs` de 88 Mo) :
+- **Conversion** : ~44s pour un fichier de 44 Mo
+- **Filtrage** : <1s
+- **Détection** : 7.4s pour un fichier de 18 Mo
 
 ## Familles de détection
 
@@ -185,17 +212,17 @@ misp-to-kunai -c /path/to/config.toml -l 2000 --all -o misp.iocs
 
 Avec le fichier `misp.iocs` (88 Mo, 488 105 IOC) :
 
-| Format d'entrée | Version | Temps | RAM |
-|----------------|---------|-------|-----|
-| .parquet (18 Mo) | Rust | 7.4s | ~500 Mo |
-| .parquet (18 Mo) | Nushell | 38.7s | ~500 Mo |
-| .gz (44 Mo) | Rust | 5m57s | 2.8 Go |
-| .gz (44 Mo) | Nushell | 1m50s | ~500 Mo |
+| Opération | Version | Temps | RAM |
+|-----------|---------|-------|-----|
+| Conversion .gz → .parquet | Rust | 44s | ~500 Mo |
+| Filtrage | Rust | <1s | ~500 Mo |
+| Détection (.parquet) | Rust | 7.4s | ~500 Mo |
+| Détection (.gz) | Rust | 5m57s | 2.8 Go |
 
 ### Recommandations
 
 1. **Toujours convertir en parquet** avant l'analyse (44s de conversion pour 5min de gain)
-2. **Utiliser la version Rust** pour la détection (5x plus rapide avec parquet)
+2. **Filtrer les événements** avant la détection pour réduire le volume à analyser
 3. **Limiter le nombre de familles** analysées avec `-f` pour des analyses ciblées
 
 ## Développement
@@ -215,7 +242,7 @@ python3 tests/gen_parite_rust_nu.py
 
 ### Structure du code
 
-- **`src/main.rs`** : Point d'entrée CLI, gestion des arguments
+- **`src/main.rs`** : Point d'entrée CLI, gestion des arguments (to-parquet, filter-events, scan)
 - **`src/engine.rs`** : Moteur de détection, implémentation des 9 familles
 - **`src/load.rs`** : Chargement des données (parquet, ndjson, gz)
 - **`src/report.rs`** : Génération des rapports (markdown, JSON, parquet)
@@ -242,7 +269,7 @@ Le répertoire `nukunai/` contient la version Nushell historique du projet, cons
 - **Compatibilité** : Scripts existants qui dépendent de la version Nushell
 - **Développement** : Tests de parité et validation
 
-La version Nushell n'est plus activement développée. La version Rust est la référence.
+La version Nushell n'est plus activement développée. La version Rust est la référence pour toutes les opérations (conversion, filtrage, détection).
 
 ## Licence
 
@@ -262,4 +289,4 @@ MIT
 
 ---
 
-**Note** : Ce projet est un portage Rust du projet original [nukunai](https://github.com/pushou/nukunai), optimisé pour la performance et la scalabilité.
+**Note** : Ce projet est un portage Rust du projet original [nukunai](https://github.com/pushou/nukunai), optimisé pour la performance et la scalabilité. Toutes les opérations (conversion, filtrage, détection) sont effectuées par le moteur Rust. Nushell n'est utilisé que pour la visualisation interactive des résultats.
